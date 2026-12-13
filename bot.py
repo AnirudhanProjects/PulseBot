@@ -300,11 +300,36 @@ async def tracks_cmd(interaction: discord.Interaction, track: Optional[app_comma
         e = embed(f'{t["emoji"]} {t["name"]}', t['brief'])
         e.add_field(name='Chat', value=f'<#{t["channel"]}>')
         e.add_field(name='Office hours', value=f'<#{t["voice"]}>')
-        e.add_field(name='Mentors', value='3, all week')
+        for name, aff, hours in C.MENTORS.get(track.value, []):
+            e.add_field(name=f'🩺 {name}', value=f'-# {aff}\n{C.hours_text(hours)}', inline=False)
     else:
         e = embed('🧪 The six tracks', 'Each track has its own chat, office-hours room, three mentors and prizes.')
         for t in C.TRACKS.values():
             e.add_field(name=f'{t["emoji"]} {t["name"]}', value=f'{t["brief"]}\n<#{t["channel"]}>', inline=False)
+    await reply(interaction, share, embed=e)
+
+
+@tree.command(name='officehours', description='When each track\'s mentors are on, in your time zone')
+@app_commands.describe(track='Pick a track (leave empty to see who is on right now)', share=SHARE_DESC)
+@app_commands.choices(track=TRACK_CHOICES)
+async def officehours_cmd(interaction: discord.Interaction, track: Optional[app_commands.Choice[str]] = None, share: bool = False):
+    on = C.mentors_on_now(now())
+    if track:
+        t = C.TRACKS[track.value]
+        e = embed(f'🩺 {t["emoji"]} {t["name"]} office hours', f'Drop in to <#{t["voice"]}>. Nothing to book.')
+        for name, aff, hours in C.MENTORS[track.value]:
+            live = ' · 🟢 on now' if (track.value, name) in on else ''
+            e.add_field(name=f'{name}{live}', value=f'-# {aff}\n{C.hours_text(hours)}', inline=False)
+    else:
+        if on:
+            lines = [f'🟢 **{name}**: {C.TRACKS[k]["emoji"]} <#{C.TRACKS[k]["voice"]}>' for k, name in on]
+            desc = '**On right now:**\n' + '\n'.join(lines)
+        else:
+            desc = 'No mentors are on right now.'
+        desc += '\n\nPick a track with `/officehours track:` to see its full schedule in your time zone.'
+        if now() < C.DAY1:
+            desc += f'\n-# Office hours start {C.ts(C.DAY1, "D")}.'
+        e = embed('🩺 Office hours', desc)
     await reply(interaction, share, embed=e)
 
 
@@ -348,7 +373,7 @@ async def pulse_cmd(interaction: discord.Interaction, share: bool = False):
 HELP_TEXT = [
     ('📅 Event info', '`/deadline` countdown · `/schedule` the week · `/rubric` judging · `/faq` answers · `/tracks` · `/links` · `/pulse` event vitals'),
     ('🤝 Teams', '`/lfg` post that you are looking for a team or teammates · `/teamfull` close your post'),
-    ('🙋 Getting help', '`/mentor` ask a mentor (they get alerted) · `/resolved` mark your request done'),
+    ('🙋 Getting help', '`/officehours` when mentors are on · `/mentor` ask a mentor (they get alerted) · `/resolved` mark your request done'),
     ('🤖 Ask me anything about the event', '`/ask` privately, or **@PulseBot** in a channel. I can also help brainstorm and debug your project. I ignore off-topic questions.'),
     ('🎮 Fun', '`/trivia` win points · `/leaderboard` · `/kudos` thank someone · `/prognosis` ask the oracle · `/break` take a break'),
 ]

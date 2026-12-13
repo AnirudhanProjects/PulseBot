@@ -1,5 +1,5 @@
 """Everything PulseBot knows about Hack The Cure 2026. Update this file when plans change
-(times, prizes, workshop links), then redeploy."""
+(times, prizes, office hours), then redeploy."""
 from datetime import datetime, timezone
 
 # ---------------------------------------------------------------- server ids
@@ -124,7 +124,8 @@ FAQ = {
     'submit': ('What do I submit, and when?', f'Your project plus a pitch video of up to 3 minutes 30 seconds, by Sat Jan 2 at 11:59 pm EST ({ts(DEADLINE)} your time). The video is your backup if your connection drops during the live pitch.'),
     'pitch': ('How does judging work?', 'On Sun Jan 3 (morning EST) every team pitches live to two judges over Zoom for 3:30, hard cap. Scored out of 100 on the rubric (`/rubric`). Pitch slots are spread out so every time zone gets a reasonable time.'),
     'prizes': ('What are the prizes?', f'Each track has its own prizes, so you are only judged against your own track. Details will be posted in <#{CH_JUDGING}>.'),
-    'help': ('I am stuck. Who helps?', f'Use `/mentor` (or post in <#{CH_REQUEST_MENTOR}>), or drop into your track\'s office-hours voice room. Each track has three mentors.'),
+    'help': ('I am stuck. Who helps?', f'Use `/mentor` (or post in <#{CH_REQUEST_MENTOR}>), or drop into your track\'s office-hours voice room. `/officehours` shows when each mentor is on.'),
+    'roles': ('How do I pick or change my track?', 'Click the server name at the top left, then **Channels & Roles**, and choose your tracks.'),
     'contact': ('How do I contact the organisers?', f'Ask in <#{CH_QUESTIONS}> or email {EMAIL}.'),
 }
 
@@ -137,7 +138,7 @@ def knowledge_text():
 - Free, week-long online hackathon for students aged 13 to 18, anywhere in the world, to fix something in global health. Run as a non-profit by volunteers. Website {SITE}. Email {EMAIL}.
 - Dates: Sun Dec 27, 2026 to Sun Jan 3, 2027. All official times are EST (UTC-5).
 - Day 1, Sun Dec 27: opening ceremony and track kickoff; the judging rubric is handed out; team forming runs all day. Exact ceremony time: not announced yet.
-- Days 2 to 7, Mon Dec 28 to Sat Jan 2: build time. All three mentors for each track hold drop-in office hours in the track's voice room every day (times announced closer to the event).
+- Days 2 to 7, Mon Dec 28 to Sat Jan 2: build time. Each track's three mentors hold drop-in office hours in the track's office-hours voice room (times below; /officehours shows them in your time zone and who is on now). Nothing to book.
 - Submissions close Sat Jan 2 at 11:59 pm EST: the project plus a pitch video of up to 3 minutes 30 seconds. The video is the backup if a team's connection drops during the live pitch.
 - Sun Jan 3, morning EST: live judging. Every team pitches live to two judges over Zoom, 3 minutes 30 seconds, hard cap. Pitch slots are spread out so every time zone gets a reasonable time. Exact slots: not announced yet.
 - Sun Jan 3, evening EST: closing ceremony. Winners announced; every team gets written scores afterwards. Ceremonies are recorded. Exact time: not announced yet.
@@ -150,6 +151,9 @@ def knowledge_text():
 TRACKS
 {tracks}
 
+MENTORS AND OFFICE HOURS (EST; TBD = not announced yet)
+{office_hours_knowledge()}
+
 JUDGING RUBRIC (out of 100, two judges per project)
 {rubric}
 
@@ -157,13 +161,14 @@ FAQ
 {faq}
 
 DISCORD SERVER GUIDE
+- Track roles: pick or change them any time by clicking the server name, then Channels & Roles.
 - Rules: be kind; keep it safe for 13+; protect your privacy; right channel, no spam; build it during the week; respect mentors and judges; follow Discord's rules.
 - #announcements for news, #schedule for the week, #faq, #judging-and-prizes, #resources, #questions for asking organisers.
 - #team-formation (forum) to find teammates; PulseBot's /lfg makes a post there.
 - #request-a-mentor (forum) when stuck; PulseBot's /mentor makes a post and alerts the mentors.
 - Track chats and track office-hours voice rooms; Team Rooms 1 to 4 for voice; Lounge and Co-working voice.
 - Games: Wordle and Chess through the App Launcher in #games, #bot-commands, Lounge, Co-working and Team Rooms. PulseBot has /trivia, /prognosis, /kudos and /leaderboard.
-- PulseBot commands: /deadline /schedule /rubric /faq /tracks /links /pulse /lfg /teamfull /mentor /resolved /trivia /leaderboard /kudos /prognosis /break /ask /help.
+- PulseBot commands: /deadline /schedule /rubric /faq /tracks /links /pulse /officehours /lfg /teamfull /mentor /resolved /trivia /leaderboard /kudos /prognosis /break /ask /help.
 """
 
 
@@ -238,3 +243,123 @@ BREAKS = [
     'Grab a snack with some protein. Hackers run on more than caffeine. 🥜',
     'Tell a teammate one thing they did well today. 💬',
 ]
+
+
+# ---------------------------------------------------------------- mentors & office hours
+# Hours are EST (UTC-5). daily(first_day, last_day, start, end) = same hours every day;
+# days([...]) = (month, day, start, end) per window. An end past 24 means after midnight.
+# None = hours not submitted yet (shown as TBD).
+EST_OFFSET = 5
+
+
+def daily(first, last, start, end):
+    from datetime import date
+    out, d = [], date(*first)
+    while d <= date(*last):
+        out.append((d.year, d.month, d.day, start, end))
+        d = d.fromordinal(d.toordinal() + 1)
+    return {'daily': True, 'windows': out}
+
+
+def days(rows):
+    return {'daily': False, 'windows': [((2027 if m == 1 else 2026), m, d, s, e) for m, d, s, e in rows]}
+
+
+EVENT_DAYS = ((2026, 12, 27), (2027, 1, 3))
+
+MENTORS = {
+    'disease': [
+        ('Destiny Sha', 'McMaster University, Mechatronics Engineering', daily(*EVENT_DAYS, 21, 23)),
+        ('Qi Wang', 'University of Manchester, PhD', daily(*EVENT_DAYS, 8, 12)),
+        ('Ismail Azfar', 'University of Manchester, Computer Science', days([
+            (12, 27, 3, 6), (12, 28, 2, 5), (12, 29, 10, 13), (12, 30, 10, 13), (12, 31, 10, 13),
+            (1, 1, 10, 13), (1, 2, 8, 11), (1, 3, 3, 6)])),
+    ],
+    'education': [
+        ('Subash Rajaseelan', 'SigIQ AI, Chief of Staff', daily(*EVENT_DAYS, 21, 23)),
+        ('Malek Hammoud', 'McMaster University, Computer Science', daily(*EVENT_DAYS, 10, 12)),
+        ('Arij Shahzad', 'University of Manchester, Computer Science', daily(*EVENT_DAYS, 2, 12)),
+    ],
+    'access': [
+        ('Vedhalakshmi Rajasankar', 'Brown University, PhD', None),
+        ('Anisha Mukerjee', 'Brown University, MPH', None),
+        ('Animesh Alang', 'UC Santa Cruz, Computer Engineering', daily((2026, 12, 28), (2027, 1, 1), 16, 18)),
+    ],
+    'maternal': [
+        ('Samiksha Sanjeev', 'Cornell University, Biomedical Engineering', daily(*EVENT_DAYS, 12, 15)),
+        ('Tami Akerele', 'Brown University, MPH', None),
+        ('Abigail Adegbiji', 'University of Saskatchewan, Engineering', daily(*EVENT_DAYS, 15, 21)),
+    ],
+    'nutrition': [
+        ('Stephanie Nkansah', 'McMaster University, Software Engineering', days([
+            (12, 27, 5, 6), (12, 27, 8, 9), (12, 27, 12, 14),
+            (12, 28, 5, 6), (12, 28, 8, 9), (12, 28, 12, 14),
+            (12, 29, 7, 10),
+            (12, 30, 5, 6), (12, 30, 8, 9), (12, 30, 13, 14),
+            (12, 31, 5, 6), (12, 31, 8, 9), (12, 31, 13, 14),
+            (1, 1, 5, 6), (1, 1, 8, 9), (1, 1, 13, 14),
+            (1, 2, 5, 6), (1, 2, 8, 9),
+            (1, 3, 12, 13)])),
+        ('Jacob Moyer', 'North Dakota State University, Computer Science', daily(*EVENT_DAYS, 13, 16)),
+        ('Zakariya Zia', 'Western University, Kinesiology & Ivey', None),
+    ],
+    'environment': [
+        ('Abhi Somala', 'Cornell University, Computer Engineering', daily(*EVENT_DAYS, 17, 21)),
+        ('Ben Smith', 'Monash University, PhD', daily((2026, 12, 26), (2027, 1, 2), 21, 25)),
+        ('Heerkumar Patel', 'University of Saskatchewan, Computer Science', daily(*EVENT_DAYS, 15, 18)),
+    ],
+}
+
+
+def window_utc(w):
+    from datetime import timedelta
+    y, m, d, s, e = w
+    base = datetime(y, m, d, tzinfo=timezone.utc) + timedelta(hours=EST_OFFSET)
+    return base + timedelta(hours=s), base + timedelta(hours=e)
+
+
+def hour_text(h):
+    h %= 24
+    return f'{12 if h % 12 == 0 else h % 12} {"am" if h < 12 else "pm"}'
+
+
+def day_text(y, m, d):
+    return datetime(y, m, d).strftime('%a %b ') + str(d)
+
+
+def hours_text(hours):
+    """Office hours in EST, plus each reader's own time for daily schedules."""
+    if hours is None:
+        return 'Office hours **TBD**'
+    ws = hours['windows']
+    if hours['daily']:
+        s, e = window_utc(ws[0])
+        first, last = ws[0][:3], ws[-1][:3]
+        night = ws[0][4] > 24
+        span = f'{day_text(*first)} – {day_text(*last)}'
+        return (f'Every {"night" if night else "day"}, {span}\n'
+                f'**{hour_text(ws[0][3])} – {hour_text(ws[0][4])} EST** · {ts(s, "t")} – {ts(e, "t")} your time')
+    lines, by_day = [], {}
+    for w in ws:
+        by_day.setdefault(w[:3], []).append(f'{hour_text(w[3])} – {hour_text(w[4])}')
+    for day, spans in by_day.items():
+        lines.append(f'{day_text(*day)}: {", ".join(spans)}')
+    return 'EST, varies by day:\n' + '\n'.join(lines)
+
+
+def mentors_on_now(at):
+    on = []
+    for key, people in MENTORS.items():
+        for name, _, hours in people:
+            if hours and any(s <= at < e for s, e in map(window_utc, hours['windows'])):
+                on.append((key, name))
+    return on
+
+
+def office_hours_knowledge():
+    out = []
+    for key, people in MENTORS.items():
+        out.append(f'{TRACKS[key]["name"]} (office hours in its voice room):')
+        for name, aff, hours in people:
+            out.append(f'  - {name} ({aff}): ' + hours_text(hours).replace('\n', ' ').replace(' your time', ' in the reader\'s time'))
+    return '\n'.join(out)
