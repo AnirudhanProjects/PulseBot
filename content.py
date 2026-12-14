@@ -97,7 +97,10 @@ def ts(dt, style='F'):
 
 SITE = 'https://hackthecure.world'
 EMAIL = 'hackthecureoutreach@gmail.com'
+DEVPOST = 'https://hackthecure.devpost.com/'
+DEVPOST_DEADLINE = utc(2026, 12, 21, 4, 59)   # Sun Dec 20, 11:59 pm EST
 LINKS = {
+    'Devpost (required)': DEVPOST,
     'Website': SITE,
     'Email': EMAIL,
     'Instagram': 'https://www.instagram.com/hackthecure',
@@ -113,6 +116,7 @@ RUBRIC = [
 ]
 
 FAQ = {
+    'devpost': ('Do I need to join Devpost?', f'Yes, it is required. Every competitor must join {DEVPOST} by Sun Dec 20 at 11:59 pm EST ({ts(DEVPOST_DEADLINE)} your time) or their registration is forfeited. Projects are submitted there. One random competitor who joins wins a free .xyz domain.'),
     'who': ('Who can take part?', 'Any student aged 13 to 18, anywhere in the world. No CS class or hackathon experience needed.'),
     'code': ('Do I need to know how to code?', 'Nope. Come with an idea, a plan and a team, and learn along the way. Mentors are there to help.'),
     'cost': ('How much does it cost?', 'Nothing. No entry fee, no travel, no software to buy.'),
@@ -121,7 +125,7 @@ FAQ = {
     'online': ('How much do I need to be online?', 'Three fixed points: the opening ceremony, your live pitch on the morning of Sun Jan 3 (EST), and the closing ceremony that evening. Ceremonies are recorded; the rest is your own build time.'),
     'build': ('What can I build?', 'An app, website, hardware prototype, research tool, campaign or policy proposal: anything that answers your track brief.'),
     'rules': ('Can I bring an existing project?', 'No. Projects must be started on or after Dec 27. Open-source libraries are fine. Codebases are checked before the awards.'),
-    'submit': ('What do I submit, and when?', f'Your project plus a pitch video of up to 3 minutes 30 seconds, by Sat Jan 2 at 11:59 pm EST ({ts(DEADLINE)} your time). The video is your backup if your connection drops during the live pitch.'),
+    'submit': ('What do I submit, and when?', f'On Devpost: your project plus a pitch video of up to 3 minutes 30 seconds, by Sat Jan 2 at 11:59 pm EST ({ts(DEADLINE)} your time). The video is your backup if your connection drops during the live pitch.'),
     'pitch': ('How does judging work?', 'On Sun Jan 3 (morning EST) every team pitches live to two judges over Zoom for 3:30, hard cap. Scored out of 100 on the rubric (`/rubric`). Pitch slots are spread out so every time zone gets a reasonable time.'),
     'prizes': ('What are the prizes?', f'Each track has its own prizes, so you are only judged against your own track. Details will be posted in <#{CH_JUDGING}>.'),
     'help': ('I am stuck. Who helps?', f'Use `/mentor` (or post in <#{CH_REQUEST_MENTOR}>), or drop into your track\'s office-hours voice room. `/officehours` shows when each mentor is on.'),
@@ -136,17 +140,18 @@ def knowledge_text():
     faq = '\n'.join(f'- Q: {q} A: {a}' for q, a in FAQ.values())
     return f"""HACK THE CURE 2026 — FACTS (the only source of truth)
 - Free, week-long online hackathon for students aged 13 to 18, anywhere in the world, to fix something in global health. Run as a non-profit by volunteers. Website {SITE}. Email {EMAIL}.
+- REQUIRED: every competitor must join the Devpost ({DEVPOST}) by Sun Dec 20, 2026 at 11:59 pm EST, or their registration is forfeited. They must also be in this Discord. All projects are submitted on Devpost. One randomly chosen competitor who joins wins a free .xyz domain.
 - Dates: Sun Dec 27, 2026 to Sun Jan 3, 2027. All official times are EST (UTC-5).
 - Day 1, Sun Dec 27: opening ceremony and track kickoff; the judging rubric is handed out; team forming runs all day. Exact ceremony time: not announced yet.
 - Days 2 to 7, Mon Dec 28 to Sat Jan 2: build time. Each track's three mentors hold drop-in office hours in the track's office-hours voice room (times below; /officehours shows them in your time zone and who is on now). Nothing to book.
-- Submissions close Sat Jan 2 at 11:59 pm EST: the project plus a pitch video of up to 3 minutes 30 seconds. The video is the backup if a team's connection drops during the live pitch.
+- Submissions close Sat Jan 2 at 11:59 pm EST on Devpost: the project plus a pitch video of up to 3 minutes 30 seconds. The video is the backup if a team's connection drops during the live pitch.
 - Sun Jan 3, morning EST: live judging. Every team pitches live to two judges over Zoom, 3 minutes 30 seconds, hard cap. Pitch slots are spread out so every time zone gets a reasonable time. Exact slots: not announced yet.
 - Sun Jan 3, evening EST: closing ceremony. Winners announced; every team gets written scores afterwards. Ceremonies are recorded. Exact time: not announced yet.
 - Teams of 1 to 4. Solo is fine. Projects must be started on or after Dec 27; open-source libraries are fine; existing projects are not. Codebases are checked before the awards.
 - Anything that answers a track brief counts: app, website, hardware prototype, research tool, campaign or policy proposal. No coding experience needed.
 - Each track has its own prizes, its own three mentors, its own chat and office-hours voice room. Prize details: not announced yet.
 - Mentor sign-ups are full. People interested in judging can email {EMAIL}.
-- There are 13 judges from companies including NVIDIA, Microsoft, Meta, Tesla, Twitch, Datadog and Fluidstack.
+- There are 13 judges from companies including NVIDIA, Microsoft, Meta, Tesla, Twitch, Datadog, Fluidstack and Augment.
 
 TRACKS
 {tracks}

@@ -256,9 +256,10 @@ async def schedule_cmd(interaction: discord.Interaction, share: bool = False):
     e = embed('🗓️ How the week runs', 'Times show in **your** time zone. Official times are EST.')
     opening = C.ts(C.OPENING_CEREMONY) if C.OPENING_CEREMONY else f'{C.ts(C.DAY1, "D")} · time TBA'
     closing = C.ts(C.CLOSING_CEREMONY) if C.CLOSING_CEREMONY else 'Sun Jan 3, evening EST · time TBA'
+    e.add_field(name='🚨 Required · Join Devpost', value=f'{C.ts(C.DEVPOST_DEADLINE)} ({C.ts(C.DEVPOST_DEADLINE, "R")})\nJoin {C.DEVPOST} or your registration is forfeited.', inline=False)
     e.add_field(name='Day 1 · Opening ceremony & track kickoff', value=f'{opening}\nTrack briefs, the judging rubric, and team forming all day.', inline=False)
     e.add_field(name='Days 2–7 · Build time', value='Mon Dec 28 – Sat Jan 2. Mentors hold drop-in office hours in each track\'s voice room every day.', inline=False)
-    e.add_field(name='⏰ Submissions close', value=f'{C.ts(C.DEADLINE)} ({C.ts(C.DEADLINE, "R")})\nProject + pitch video (max 3:30).', inline=False)
+    e.add_field(name='⏰ Submissions close', value=f'{C.ts(C.DEADLINE)} ({C.ts(C.DEADLINE, "R")})\nProject + pitch video (max 3:30), on Devpost.', inline=False)
     e.add_field(name='Day 8 · Live judging', value='Sun Jan 3, morning EST. 3:30 live pitch to two judges on Zoom. Slots TBA.', inline=False)
     e.add_field(name='Closing ceremony', value=f'{closing}\nWinners announced; written scores for every team.', inline=False)
     e.add_field(name='More', value=f'Full details in <#{C.CH_SCHEDULE}>. Exact times are posted in <#{C.CH_ANNOUNCEMENTS}>.', inline=False)
