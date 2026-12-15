@@ -286,7 +286,9 @@ MENTORS = {
         ('Arij Shahzad', 'University of Manchester, Computer Science', daily(*EVENT_DAYS, 2, 12)),
     ],
     'access': [
-        ('Vedhalakshmi Rajasankar', 'Brown University, PhD', None),
+        ('Vedhalakshmi Rajasankar', 'Brown University, PhD', days([
+            (12, 27, 8, 10), (12, 28, 10, 12), (12, 29, 13, 15), (12, 30, 13, 15),
+            (12, 31, 13, 15), (1, 1, 13, 15), (1, 2, 13, 15), (1, 3, 13, 15)])),
         ('Anisha Mukerjee', 'Brown University, MPH', None),
         ('Animesh Alang', 'UC Santa Cruz, Computer Engineering', daily((2026, 12, 28), (2027, 1, 1), 16, 18)),
     ],
