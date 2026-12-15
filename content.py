@@ -293,7 +293,7 @@ MENTORS = {
     'maternal': [
         ('Samiksha Sanjeev', 'Cornell University, Biomedical Engineering', daily(*EVENT_DAYS, 12, 15)),
         ('Tami Akerele', 'Brown University, MPH', None),
-        ('Abigail Adegbiji', 'University of Saskatchewan, Engineering', daily(*EVENT_DAYS, 15, 21)),
+        ('Abigail Adegbiji', 'University of Saskatchewan, Engineering', daily(*EVENT_DAYS, 15, 18)),
     ],
     'nutrition': [
         ('Stephanie Nkansah', 'McMaster University, Software Engineering', days([
