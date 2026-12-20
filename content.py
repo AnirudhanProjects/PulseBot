@@ -277,8 +277,8 @@ MENTORS = {
         ('Destiny Sha', 'McMaster University, Mechatronics Engineering', daily(*EVENT_DAYS, 21, 23)),
         ('Qi Wang', 'University of Manchester, PhD', daily(*EVENT_DAYS, 8, 12)),
         ('Ismail Azfar', 'University of Manchester, Computer Science', days([
-            (12, 27, 3, 6), (12, 28, 2, 5), (12, 29, 10, 13), (12, 30, 10, 13), (12, 31, 10, 13),
-            (1, 1, 10, 13), (1, 2, 8, 11), (1, 3, 3, 6)])),
+            (12, 26, 19, 21), (12, 27, 18, 21), (12, 28, 18, 21), (12, 29, 18, 21), (12, 30, 18, 21),
+            (12, 31, 18, 21), (1, 1, 18, 21), (1, 2, 18, 21), (1, 3, 18, 19)])),
     ],
     'education': [
         ('Subash Rajaseelan', 'SigIQ AI, Chief of Staff', daily(*EVENT_DAYS, 21, 23)),
@@ -289,7 +289,7 @@ MENTORS = {
         ('Vedhalakshmi Rajasankar', 'Brown University, PhD', days([
             (12, 27, 8, 10), (12, 28, 10, 12), (12, 29, 13, 15), (12, 30, 13, 15),
             (12, 31, 13, 15), (1, 1, 13, 15), (1, 2, 13, 15), (1, 3, 13, 15)])),
-        ('Anisha Mukerjee', 'Brown University, MPH', None),
+        ('Anisha Mukerjee', 'Brown University, MPH', daily(*EVENT_DAYS, 3, 7)),
         ('Animesh Alang', 'UC Santa Cruz, Computer Engineering', daily((2026, 12, 28), (2027, 1, 1), 16, 18)),
     ],
     'maternal': [
