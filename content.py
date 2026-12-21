@@ -283,7 +283,7 @@ MENTORS = {
     'education': [
         ('Subash Rajaseelan', 'SigIQ AI, Chief of Staff', daily(*EVENT_DAYS, 21, 23)),
         ('Malek Hammoud', 'McMaster University, Computer Science', daily(*EVENT_DAYS, 10, 12)),
-        ('Arij Shahzad', 'University of Manchester, Computer Science', daily(*EVENT_DAYS, 2, 12)),
+        ('Pavan Kumar Dubasi', 'VibeTensor, Founder', daily(*EVENT_DAYS, 8.5, 10.5)),   # 7-9 pm India time
     ],
     'access': [
         ('Vedhalakshmi Rajasankar', 'Brown University, PhD', days([
@@ -327,7 +327,8 @@ def window_utc(w):
 
 def hour_text(h):
     h %= 24
-    return f'{12 if h % 12 == 0 else h % 12} {"am" if h < 12 else "pm"}'
+    hr, mins = int(h), round((h - int(h)) * 60)
+    return f'{12 if hr % 12 == 0 else hr % 12}{f":{mins:02d}" if mins else ""} {"am" if hr < 12 else "pm"}'
 
 
 def day_text(y, m, d):
