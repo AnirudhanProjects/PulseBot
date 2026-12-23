@@ -275,7 +275,7 @@ EVENT_DAYS = ((2026, 12, 27), (2027, 1, 3))
 MENTORS = {
     'disease': [
         ('Destiny Sha', 'McMaster University, Mechatronics Engineering', daily(*EVENT_DAYS, 21, 23)),
-        ('Qi Wang', 'University of Manchester, PhD', daily(*EVENT_DAYS, 8, 12)),
+        ('Sergio Demara', 'Brown University, MPH', daily(*EVENT_DAYS, 14, 17)),      # 12-3 pm Arizona time
         ('Ismail Azfar', 'University of Manchester, Computer Science', days([
             (12, 26, 19, 21), (12, 27, 18, 21), (12, 28, 18, 21), (12, 29, 18, 21), (12, 30, 18, 21),
             (12, 31, 18, 21), (1, 1, 18, 21), (1, 2, 18, 21), (1, 3, 18, 19)])),
@@ -294,7 +294,7 @@ MENTORS = {
     ],
     'maternal': [
         ('Samiksha Sanjeev', 'Cornell University, Biomedical Engineering', daily(*EVENT_DAYS, 12, 15)),
-        ('Tami Akerele', 'Brown University, MPH', None),
+        ('Tami Akerele', 'Brown University, MPH', daily(*EVENT_DAYS, 10, 12)),       # 9-11 am Central
         ('Abigail Adegbiji', 'University of Saskatchewan, Engineering', daily(*EVENT_DAYS, 15, 18)),
     ],
     'nutrition': [
