@@ -308,7 +308,9 @@ MENTORS = {
             (1, 2, 5, 6), (1, 2, 8, 9),
             (1, 3, 12, 13)])),
         ('Jacob Moyer', 'North Dakota State University, Computer Science', daily(*EVENT_DAYS, 13, 16)),
-        ('Zakariya Zia', 'Western University, Kinesiology & Ivey', None),
+        ('Zakariya Zia', 'Western University, Kinesiology & Ivey', days([   # Lima time = EST
+            (m, d, s, e) for m, d in ((12, 27), (12, 28), (12, 29), (12, 30), (12, 31), (1, 1), (1, 2), (1, 3))
+            for s, e in ((0, 1), (13, 14), (18, 19))])),
     ],
     'environment': [
         ('Abhi Somala', 'Cornell University, Computer Engineering', daily(*EVENT_DAYS, 17, 21)),
